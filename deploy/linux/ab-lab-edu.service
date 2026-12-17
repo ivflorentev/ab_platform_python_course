@@ -1,0 +1,14 @@
+[Unit]
+Description=AB Lab FastAPI application
+
+[Service]
+Type=simple
+WorkingDirectory=@PROJECT_DIR@
+Environment=AB_LAB_DB=ab_lab.db
+ExecStart=/bin/sh -c 'exec .venv/bin/python -m uvicorn main:app --host 127.0.0.1 --port 8000'
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+
+[Install]
+WantedBy=default.target

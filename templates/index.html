@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AB Lab · Experiments</title>
+    <link rel="stylesheet" href="/static/style.css?lang=en" />
+    <script defer src="/static/app.js?lang=en"></script>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <strong class="brand"
+          ><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
+            <path fill="#66e5c4" d="M0 26 12 5h8L8 26zm12 0 10-17 4 7-6 10zM24 26l4-7 4 7z" /></svg
+          >AB Lab</strong
+        >
+        <a href="#experiments">Experiments</a><a href="#mde">MDE Calculator</a>
+      </nav>
+    </header>
+    <main>
+      <div id="error" role="alert" hidden></div>
+      <section id="experiments">
+        <h1>Experiments</h1>
+        <div class="grid">
+          <aside>
+            <form novalidate id="create" class="card">
+              <h2>New experiment</h2>
+              <label
+                >Experiment name<input
+                  id="title"
+                  placeholder="e.g. Personalized email"
+                  maxlength="100"
+                  required
+                  pattern=".*\S.*"
+              /></label>
+              <div class="fields">
+                <label
+                  >Split method<select id="method">
+                    <option value="matched_pairs">Matched pairs</option>
+                    <option value="stratified">Stratified</option>
+                    <option value="random">Simple random</option>
+                  </select></label
+                >
+                <label
+                  >Seed<input id="seed" type="number" min="0" max="4294967295" value="42" required
+                /></label>
+              </div>
+              <label
+                >Users CSV<span class="picker">
+                  <span>Choose CSV</span><small>No file selected</small>
+                  <input
+                    type="file"
+                    title="Choose a CSV file"
+                    id="users"
+                    accept=".csv"
+                    required /></span
+              ></label>
+              <code id="schema"></code>
+              <button>Create and launch <span>→</span></button>
+            </form>
+            <section class="card history">
+              <h2>History <small id="count"></small></h2>
+              <div id="list"></div>
+            </section>
+          </aside>
+          <article id="report" class="card">
+            <div class="guide">
+              <svg width="100%" viewBox="0 0 480 156" aria-hidden="true">
+                <defs>
+                  <pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse">
+                    <circle cx="7" cy="7" r="1" fill="#cad6df" />
+                  </pattern>
+                </defs>
+                <rect width="480" height="156" fill="url(#dots)" />
+                <path
+                  d="M120 78H200C245 78 212 36 264 36H365M200 78C245 78 212 120 264 120H365"
+                  fill="none"
+                  stroke="#7191a6"
+                  stroke-width="2"
+                />
+                <circle cx="120" cy="78" r="31" fill="#12263c" />
+                <path d="M105 89v-8m10 8V68m10 21V75m10 14V63" stroke="#66e5c4" stroke-width="5" />
+                <circle cx="365" cy="36" r="25" fill="#345dd5" />
+                <circle cx="365" cy="120" r="25" fill="#087e70" />
+                <g text-anchor="middle" fill="white" font-size="18" font-weight="bold">
+                  <text x="365" y="42">A</text>
+                  <text x="365" y="126">B</text>
+                </g>
+              </svg>
+              <h2>Run your first experiment</h2>
+              <p>Start with the two CSV files in the examples folder.</p>
+              <ol>
+                <li><b>Upload users.csv</b><br />Choose Matched pairs and keep seed 42.</li>
+                <li><b>Check the split</b><br />Review group balance and download assignments.</li>
+                <li><b>Analyze outcomes.csv</b><br />Compare purchase rates for the two emails.</li>
+              </ol>
+            </div>
+          </article>
+        </div>
+      </section>
+      <section id="mde" hidden>
+        <h1>MDE Calculator</h1>
+        <div class="grid">
+          <form novalidate class="card" id="plan">
+            <h2>Test design</h2>
+            <label
+              >Baseline conversion (%)<input
+                type="number"
+                id="baseline"
+                value="16"
+                min="0.001"
+                max="99.999"
+                step="any"
+                required
+            /></label>
+            <label
+              >Total users (A + B)<input
+                type="number"
+                id="size"
+                min="4"
+                max="10000"
+                value="4000"
+                required
+            /></label>
+            <div class="fields">
+              <label
+                >Significance (%)<input
+                  type="number"
+                  id="alpha"
+                  min="0.1"
+                  max="20"
+                  step="any"
+                  value="5"
+                  required
+              /></label>
+              <label
+                >Power (%)<input
+                  id="power"
+                  type="number"
+                  min="50"
+                  max="99"
+                  step="any"
+                  value="80"
+                  required
+              /></label>
+            </div>
+            <button>Calculate MDE <span>→</span></button>
+          </form>
+          <article class="card" id="estimate" aria-live="polite"></article>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
